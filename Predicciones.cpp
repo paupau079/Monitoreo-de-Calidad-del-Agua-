@@ -46,19 +46,23 @@ public:
         return this->resultadoEstimado;
     }
 
-    string predecirCalidad(Historial historial, double limite) {
+    string predecirCalidad(Historial historial, double limiteMinimo, double limiteMaximo) {
         if (historial.obtenerTotal() == 0) {
             this->resultadoEstimado = 0.0;
             return "SIN DATOS: aun no hay lecturas registradas";
         }
 
         double estimado = this->calcularTendencia(historial);
+        double margen = (limiteMaximo - limiteMinimo) * 0.1;
 
-        if (estimado > limite) {
-            return "MALA: se espera que pase el limite";
+        if (estimado < limiteMinimo || estimado > limiteMaximo) {
+            return "MALA: se espera que salga del rango seguro";
         }
-        if (estimado > limite * 0.9) {
-            return "EN RIESGO: se esta acercando al limite";
+        if (estimado >= limiteMaximo - margen) {
+            return "EN RIESGO: se esta acercando al limite maximo";
+        }
+        if (limiteMinimo > 0.0 && estimado <= limiteMinimo + margen) {
+            return "EN RIESGO: se esta acercando al limite minimo";
         }
         return "BUENA: dentro del rango seguro";
     }

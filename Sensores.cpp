@@ -32,13 +32,13 @@ public:
         return this->idSensor + " - " + this->tipo + " - " + this->ubicacion;
     }
 
-
     virtual void leerDato() {
         cout << "Leyendo datos del sensor " << this->idSensor << endl;
     }
 
     virtual double medir(double valorMedido) = 0;
     virtual bool validar() = 0;
+    virtual double obtenerLimiteMinimo() = 0;
     virtual double obtenerLimite() = 0;
 };
 
@@ -73,6 +73,10 @@ public:
             return false;
         }
         return true;
+    }
+
+    double obtenerLimiteMinimo() override {
+        return 6.5;
     }
 
     double obtenerLimite() override {
@@ -115,6 +119,10 @@ public:
         return true;
     }
 
+    double obtenerLimiteMinimo() override {
+        return 0.0;
+    }
+
     double obtenerLimite() override {
         return this->limitePPM;
     }
@@ -155,6 +163,10 @@ public:
         return true;
     }
 
+    double obtenerLimiteMinimo() override {
+        return 0.0;
+    }
+
     double obtenerLimite() override {
         return this->limiteNTU;
     }
@@ -192,6 +204,10 @@ public:
             return false;
         }
         return true;
+    }
+
+    double obtenerLimiteMinimo() override {
+        return 0.2;
     }
 
     double obtenerLimite() override {
